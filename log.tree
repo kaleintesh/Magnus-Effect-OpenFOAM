@@ -1,0 +1,1406 @@
+.
+├── 0
+│   ├── p
+│   └── U
+├── {0,constant,system,results}
+├── Allrun
+├── constant
+│   ├── polyMesh
+│   │   ├── boundary
+│   │   ├── faces
+│   │   ├── neighbour
+│   │   ├── owner
+│   │   └── points
+│   ├── transportProperties
+│   └── turbulenceProperties
+├── log.blockMesh
+├── log.checkMesh
+├── log.tree
+├── plots
+│   ├── Cd_vs_alpha.png
+│   ├── Cl_vs_alpha.png
+│   ├── history_alpha_0p0.png
+│   ├── history_alpha_0p5.png
+│   ├── history_alpha_1p0.png
+│   ├── history_alpha_2p0.png
+│   ├── history_alpha_3p0.png
+│   ├── history_alpha_4p0.png
+│   └── history_alpha_5p0.png
+├── post_process.py
+├── report_template.tex
+├── results
+│   ├── alpha_0p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_0p5
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_1p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_2p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_3p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_4p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── alpha_5p0
+│   │   ├── 0
+│   │   │   ├── p
+│   │   │   └── U
+│   │   ├── 198
+│   │   │   ├── p
+│   │   │   ├── phi
+│   │   │   ├── phi_0
+│   │   │   ├── U
+│   │   │   ├── U_0
+│   │   │   └── uniform
+│   │   │       └── time
+│   │   ├── case.foam
+│   │   ├── constant
+│   │   │   ├── polyMesh
+│   │   │   │   ├── boundary
+│   │   │   │   ├── cellProc
+│   │   │   │   ├── faces
+│   │   │   │   ├── neighbour
+│   │   │   │   ├── owner
+│   │   │   │   └── points
+│   │   │   ├── transportProperties
+│   │   │   └── turbulenceProperties
+│   │   ├── log.decomposePar
+│   │   ├── log.foamRun
+│   │   ├── log.reconstruct
+│   │   ├── postProcessing
+│   │   │   ├── forceCoeffs
+│   │   │   │   └── 0
+│   │   │   │       └── forceCoeffs.dat
+│   │   │   ├── probeU
+│   │   │   │   └── 0
+│   │   │   │       ├── p
+│   │   │   │       └── U
+│   │   │   └── residuals
+│   │   │       └── 0
+│   │   │           └── residuals.dat
+│   │   ├── processor0
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor1
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor2
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   ├── processor3
+│   │   │   ├── 0
+│   │   │   │   ├── p
+│   │   │   │   └── U
+│   │   │   ├── 192
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 195
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   ├── 198
+│   │   │   │   ├── p
+│   │   │   │   ├── phi
+│   │   │   │   ├── phi_0
+│   │   │   │   ├── U
+│   │   │   │   ├── U_0
+│   │   │   │   └── uniform
+│   │   │   │       └── time
+│   │   │   └── constant
+│   │   │       └── polyMesh
+│   │   │           ├── boundary
+│   │   │           ├── cellProcAddressing
+│   │   │           ├── faceProcAddressing
+│   │   │           ├── faces
+│   │   │           ├── neighbour
+│   │   │           ├── owner
+│   │   │           ├── pointProcAddressing
+│   │   │           └── points
+│   │   └── system
+│   │       ├── blockMeshDict
+│   │       ├── controlDict
+│   │       ├── decomposeParDict
+│   │       ├── fvSchemes
+│   │       └── fvSolution
+│   ├── magnus_results_plot.png
+│   └── summary_CL_CD.csv
+└── system
+    ├── blockMeshDict
+    ├── controlDict
+    ├── decomposeParDict
+    ├── fvSchemes
+    └── fvSolution
+
+385 directories, 1018 files

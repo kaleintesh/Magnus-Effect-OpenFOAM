@@ -1,0 +1,81 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           | Website:  www.openfoam.org
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Freestream velocity for Re=20: U = nu * Re / D = 0.01 * 20 / 1 = 0.2 m/s
+// Spin ratio alpha = omega*D/(2*U)
+// For alpha=1: omega = 2*U*alpha/D = 2*0.2*1/1 = 0.4 rad/s
+// Cylinder wall velocity = omega * R = 0.4 * 0.5 = 0.2 m/s (tangential)
+// Set cylinderVelocity in rotatingWallVelocity for each alpha case
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0.2 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (0.2 0 0);
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            symmetryPlane;
+    }
+
+    bottom
+    {
+        type            symmetryPlane;
+    }
+
+    // Rotating cylinder wall
+    // rotatingWallVelocity computes tangential velocity automatically
+    // from the angular velocity omega (rad/s) and axis of rotation
+    cylinder
+    {
+        type            rotatingWallVelocity;
+        origin          (0 0 0);
+        axis            (0 0 1);       // z-axis (2D simulation)
+        omega           0.4;           // rad/s — change for each spin ratio alpha
+        // alpha = omega*D/(2*U) => omega = 2*U*alpha/D
+        // D=1m, U=0.2 m/s
+        // alpha=0.0 => omega=0.0
+        // alpha=0.5 => omega=0.2
+        // alpha=1.0 => omega=0.4
+        // alpha=2.0 => omega=0.8
+        // alpha=3.0 => omega=1.2
+        // alpha=4.0 => omega=1.6
+        // alpha=5.0 => omega=2.0
+    }
+
+    front
+    {
+        type            empty;
+    }
+
+    back
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

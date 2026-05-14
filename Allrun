@@ -1,0 +1,47 @@
+#!/bin/bash
+set -e
+
+# Source OpenFOAM 12
+if [ -f /usr/lib/openfoam/openfoam12/etc/bashrc ]; then
+    source /usr/lib/openfoam/openfoam12/etc/bashrc
+fi
+
+BASE_DIR="$(pwd)"
+RESULTS_DIR="$BASE_DIR/results"
+N_CORES=4
+
+mkdir -p "$RESULTS_DIR"
+echo "alpha,Cl,Cd" > "$RESULTS_DIR/summary_CL_CD.csv"
+
+echo "[Step 1] Generating master mesh..."
+blockMesh > log.blockMesh 2>&1
+checkMesh -noTopology > log.checkMesh 2>&1
+
+ALPHAS=("0.0" "0.5" "1.0" "2.0" "3.0" "4.0" "5.0")
+declare -A OMEGAS=( ["0.0"]="0.0" ["0.5"]="0.2" ["1.0"]="0.4" ["2.0"]="0.8" ["3.0"]="1.2" ["4.0"]="1.6" ["5.0"]="2.0" )
+
+for ALPHA in "${ALPHAS[@]}"; do
+    CASE_DIR="$RESULTS_DIR/alpha_${ALPHA//./p}"
+    echo "Processing Alpha = $ALPHA..."
+
+    mkdir -p "$CASE_DIR"
+    cp -r 0 constant system "$CASE_DIR/"
+    cp -r constant/polyMesh "$CASE_DIR/constant/"
+
+    # Update omega for this case
+    sed -i "s/omega.*/omega ${OMEGAS[$ALPHA]};/" "$CASE_DIR/0/U"
+
+    cd "$CASE_DIR"
+
+    # Run in parallel inside the case directory
+    decomposePar > log.decomposePar 2>&1
+    mpirun -np $N_CORES foamRun -solver incompressibleFluid -parallel > log.foamRun 2>&1
+    reconstructPar -latestTime > log.reconstruct 2>&1
+
+    # Optional: Remove processor directories to save space after reconstruction
+    # rm -rf processor*
+
+    cd "$BASE_DIR"
+done
+
+echo "All cases completed. Results are in $RESULTS_DIR"

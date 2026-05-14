@@ -1,0 +1,111 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           | Website:  www.openfoam.org
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// ============================================================
+// Solver: pimpleFoam  (transient, incompressible, PIMPLE)
+// Re = 20,  U = 0.2 m/s,  D = 1 m,  nu = 0.01 m^2/s
+// ============================================================
+
+application     pimpleFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         200;          // 200 s: enough for Re=20 steady state
+
+deltaT          0.003;        // dt = 0.003 s  → MaxCo ≈ 0.5
+
+writeControl    timeStep;
+writeInterval   1000;         // write every 3 s of sim time
+purgeWrite      3;            // keep only last 3 time dirs
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable true;
+
+// ============================================================
+// Function objects
+// ============================================================
+functions
+{
+    // --- Force coefficients on cylinder ---
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ( "libforces.so" );
+
+        writeControl    timeStep;
+        writeInterval   10;
+
+        patches         ( cylinder );
+
+        rho             rhoInf;
+        rhoInf          1.0;
+
+        // Reference velocity magnitude
+        magUInf         0.2;
+
+        // Reference length (diameter)
+        lRef            1.0;
+
+        // Reference area = D * span = 1.0 * 0.1
+        Aref            0.1;
+
+        // Lift / drag / moment directions
+        dragDir         (1 0 0);
+        liftDir         (0 1 0);
+        pitchAxis       (0 0 1);
+
+        // Centre of rotation
+        CofR            (0 0 0);
+    }
+
+    // --- Probe velocity downstream for wake monitoring ---
+    probeU
+    {
+        type            probes;
+        libs            ( "libsampling.so" );
+
+        writeControl    timeStep;
+        writeInterval   10;
+
+        probeLocations
+        (
+            ( 2.0  0.0  0.05)
+            ( 5.0  0.0  0.05)
+        );
+
+        fields  ( U p );
+    }
+
+    // --- Residual monitoring ---
+    residuals
+    {
+        type            residuals;
+        libs            ( "libutilityFunctionObjects.so" );
+        fields          ( U p );
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+}
+
+// ************************************************************************* //

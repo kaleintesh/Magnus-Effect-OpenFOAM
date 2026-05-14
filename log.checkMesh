@@ -1,0 +1,71 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 12-86e126a7bc4d
+Exec   : checkMesh -noTopology
+Date   : May 12 2026
+Time   : 09:54:08
+Host   : "pop-os"
+PID    : 14449
+I/O    : uncollated
+Case   : /home/kaleintesh/Documents/CFD/Magnus_Effect/CaseSetup
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Disabling all topology checks.
+
+Time = 0s
+
+Mesh stats
+    points:           77440
+    internal points:  0
+    faces:            153920
+    internal faces:   76480
+    cells:            38400
+    faces per cell:   6
+    boundary patches: 7
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     38400
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+
+Checking geometry...
+    Overall domain bounding box (-15 -10 0) (30 10 0.1)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Max cell openness = 2.6404441e-16 OK.
+    Max aspect ratio = 7.0068168 OK.
+    Minimum face area = 4.9358161e-05. Maximum face area = 0.18150155.  Face area magnitudes OK.
+    Min volume = 4.9358161e-06. Max volume = 0.018150155.  Total volume = 89.921466.  Cell volumes OK.
+    Mesh non-orthogonality Max: 72.174347 average: 25.463624
+   *Number of severely non-orthogonal (> 70 degrees) faces: 538.
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.96328616 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+

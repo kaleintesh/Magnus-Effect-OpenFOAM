@@ -1,0 +1,74 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           | Website:  www.openfoam.org
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// ============================================================
+// Discretization schemes for Magnus effect simulation
+// Validated against Re=20 and Re=100 benchmark cases
+// ============================================================
+
+ddtSchemes
+{
+    // Second-order implicit time integration
+    // More stable than Euler for transient laminar flows
+    default         backward;
+}
+
+gradSchemes
+{
+    // Second-order Gauss linear gradient scheme
+    default         Gauss linear;
+    grad(U)         Gauss linear;
+    grad(p)         Gauss linear;
+}
+
+divSchemes
+{
+    default         none;
+
+    // Convection of momentum: Gauss linearUpwind (2nd order, upwind-biased)
+    // More stable than pure linear when steep gradients exist (rotating cylinder)
+    // Selected after comparison with Gauss linear (see methodology)
+    div(phi,U)      Gauss linearUpwind grad(U);
+
+    // Viscous stress divergence
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    // Second-order with non-orthogonality correction
+    // Required for O-grid mesh near cylinder
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    // Corrected surface-normal gradient (handles mesh non-orthogonality)
+    default         corrected;
+}
+
+fluxRequired
+{
+    default         no;
+    p               ;
+}
+
+// ************************************************************************* //

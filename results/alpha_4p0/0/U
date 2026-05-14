@@ -1,0 +1,81 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           | Website:  www.openfoam.org
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Freestream velocity for Re=20: U = nu * Re / D = 0.01 * 20 / 1 = 0.2 m/s
+// Spin ratio alpha = omega 1.6;
+// For alpha=1: omega 1.6;
+// Cylinder wall velocity = omega 1.6;
+// Set cylinderVelocity in rotatingWallVelocity for each alpha case
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0.2 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (0.2 0 0);
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    top
+    {
+        type            symmetryPlane;
+    }
+
+    bottom
+    {
+        type            symmetryPlane;
+    }
+
+    // Rotating cylinder wall
+    // rotatingWallVelocity computes tangential velocity automatically
+    // from the angular velocity omega 1.6;
+    cylinder
+    {
+        type            rotatingWallVelocity;
+        origin          (0 0 0);
+        axis            (0 0 1);       // z-axis (2D simulation)
+        omega 1.6;
+        // alpha = omega 1.6;
+        // D=1m, U=0.2 m/s
+        // alpha=0.0 => omega 1.6;
+        // alpha=0.5 => omega 1.6;
+        // alpha=1.0 => omega 1.6;
+        // alpha=2.0 => omega 1.6;
+        // alpha=3.0 => omega 1.6;
+        // alpha=4.0 => omega 1.6;
+        // alpha=5.0 => omega 1.6;
+    }
+
+    front
+    {
+        type            empty;
+    }
+
+    back
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //
